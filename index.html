@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prime Comeback</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .app {
+      background: #111;
+      padding: 24px;
+      border-radius: 18px;
+      width: 90%;
+      max-width: 380px;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(0,0,0,0.6);
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 1.8rem;
+    }
+
+    .streak {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin: 10px 0;
+    }
+
+    .label {
+      opacity: 0.7;
+      margin-bottom: 20px;
+    }
+
+    button {
+      width: 100%;
+      padding: 16px;
+      font-size: 1.1rem;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      background: #00ff88;
+      color: black;
+      font-weight: 700;
+    }
+
+    button:disabled {
+      background: #444;
+      color: #888;
+      cursor: not-allowed;
+    }
+
+    .reward {
+      margin-top: 18px;
+      font-size: 0.95rem;
+      opacity: 0.85;
+    }
+
+    .quote {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <h1>🔥 PRIME COMEBACK</h1>
+
+    <div class="streak" id="streak">0</div>
+    <div class="label">day walk streak</div>
+
+    <button id="checkBtn">I WALKED TODAY 🏃‍♂️</button>
+
+    <div class="reward" id="reward"></div>
+    <div class="quote" id="quote"></div>
+  </div>
+
+  <script>
+    const streakEl = document.getElementById("streak");
+    const btn = document.getElementById("checkBtn");
+    const rewardEl = document.getElementById("reward");
+    const quoteEl = document.getElementById("quote");
+
+    const today = new Date().toDateString();
+
+    let data = JSON.parse(localStorage.getItem("primeData")) || {
+      streak: 0,
+      lastDay: null
+    };
+
+    streakEl.textContent = data.streak;
+
+    if (data.lastDay === today) {
+      btn.disabled = true;
+      btn.textContent = "DONE FOR TODAY ✅";
+    }
+
+    btn.onclick = () => {
+      if (data.lastDay !== today) {
+        data.streak += 1;
+        data.lastDay = today;
+        localStorage.setItem("primeData", JSON.stringify(data));
+
+        streakEl.textContent = data.streak;
+        btn.disabled = true;
+        btn.textContent = "DONE FOR TODAY ✅";
+
+        showReward(data.streak);
+      }
+    };
+
+    function showReward(streak) {
+      if (streak === 1) rewardEl.textContent = "🟢 first step, not NPC anymore";
+      else if (streak === 3) rewardEl.textContent = "🔥 3 days?? momentum unlocked";
+      else if (streak === 7) rewardEl.textContent = "👑 7 DAY STREAK – DISCIPLINE ARC";
+      else if (streak === 14) rewardEl.textContent = "💀 bro is DIFFERENT now";
+      else rewardEl.textContent = "📈 streak growing, keep cooking";
+
+      const quotes = [
+        "comfort kills progress",
+        "do it tired",
+        "motivation is fake, streaks are real",
+        "npc today, sigma tomorrow",
+        "don’t break the chain"
+      ];
+
+      quoteEl.textContent = quotes[Math.floor(Math.random() * quotes.length)];
+    }
+  </script>
+</body>
+</html>
